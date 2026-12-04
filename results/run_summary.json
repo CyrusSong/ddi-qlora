@@ -1,0 +1,94 @@
+{
+  "model": "Qwen/Qwen3-0.6B",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "class_counts": {
+    "train": {
+      "advise": 754,
+      "effect": 1502,
+      "int": 177,
+      "mechanism": 1182,
+      "none": 7242
+    },
+    "val": {
+      "advise": 72,
+      "effect": 185,
+      "int": 12,
+      "mechanism": 137,
+      "none": 800
+    },
+    "test": {
+      "advise": 221,
+      "effect": 360,
+      "int": 96,
+      "mechanism": 302,
+      "none": 1958
+    }
+  },
+  "baselines": {
+    "zero-shot": {
+      "accuracy": 0.1604,
+      "f1_macro": 0.1389
+    },
+    "3-shot": {
+      "accuracy": 0.2128,
+      "f1_macro": 0.1955
+    },
+    "5-shot": {
+      "accuracy": 0.2179,
+      "f1_macro": 0.1623
+    }
+  },
+  "experiments": {
+    "exp1_baseline": {
+      "config": {
+        "lr": 0.0002,
+        "epochs": 3,
+        "lora_r": 16,
+        "lora_alpha": 32,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "warmup_ratio": 0.03
+      },
+      "trainable_parameters": 10092544,
+      "all_parameters_peft": 761724928,
+      "trainable_percent": 1.325,
+      "best_validation_loss": 0.06973,
+      "best_epoch": 3,
+      "train_loss": 0.0882,
+      "training_seconds": 8282.2,
+      "peak_allocated_gpu_memory_gb": 5.96
+    },
+    "exp2_higher_capacity": {
+      "config": {
+        "lr": 0.0001,
+        "epochs": 5,
+        "lora_r": 32,
+        "lora_alpha": 64,
+        "batch_size": 4,
+        "grad_accum": 4,
+        "warmup_ratio": 0.05
+      },
+      "trainable_parameters": 20185088,
+      "all_parameters_peft": 771817472,
+      "trainable_percent": 2.6153,
+      "best_validation_loss": 0.07437,
+      "best_epoch": 3,
+      "train_loss": 0.06566,
+      "training_seconds": 13640.0,
+      "peak_allocated_gpu_memory_gb": 6.12
+    }
+  },
+  "selected_experiment": "exp1_baseline",
+  "general_knowledge_keyword_probe": {
+    "before": {
+      "language": "zh",
+      "hits": 12,
+      "total": 16
+    },
+    "after": {
+      "language": "en",
+      "hits": 14,
+      "total": 16
+    }
+  }
+}

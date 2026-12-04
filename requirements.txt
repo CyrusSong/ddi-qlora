@@ -1,0 +1,10 @@
+# Install a CUDA build of PyTorch for your GPU first.
+# These are reconstruction dependencies. The original run had no lockfile.
+torch>=2.6,<3
+transformers==4.57.3
+peft==0.18.1
+accelerate==1.13.0
+bitsandbytes==0.49.2
+scikit-learn>=1.3,<2
+Jinja2>=3.1,<4
+matplotlib>=3.7,<4

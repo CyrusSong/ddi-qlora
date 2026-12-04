@@ -1,0 +1,36 @@
+Selected lines from ddi_pipeline_log.txt
+
+[setup] device = cuda
+[setup] GPU    = NVIDIA GeForce RTX 3090
+[data] train_dev: parsed 714 docs (skipped 0), 4021 positive, 32113 negative
+[data] test: parsed 303 docs (skipped 0), 979 positive, 4829 negative
+[data] test: down-sampled negatives to 1958
+[data] train_dev: down-sampled negatives to 8042
+[data] train: 10857 examples
+[data] val:   1206 examples
+[general] pre-training accuracy = 12/16 = 75.00%
+  [zero-shot] Accuracy=0.1604, Macro-F1=0.1389
+  [3-shot] Accuracy=0.2128, Macro-F1=0.1955
+  [5-shot] Accuracy=0.2179, Macro-F1=0.1623
+EXPERIMENT: exp1_baseline
+trainable params: 10,092,544 || all params: 761,724,928 || trainable%: 1.3250
+[train] exp1_baseline done in 8282.2s
+  train_loss = 0.0882
+  eval_loss  = 0.0697
+  peak_mem   = 5.96 GB
+EXPERIMENT: exp2_higher_capacity
+trainable params: 20,185,088 || all params: 771,817,472 || trainable%: 2.6153
+[train] exp2_higher_capacity done in 13640.0s
+  train_loss = 0.0657
+  eval_loss  = 0.0744
+  peak_mem   = 6.12 GB
+[select] Best experiment: exp1_baseline (eval_loss=0.0697)
+
+Selected lines from fast_eval_log.txt
+
+FINAL TEST RESULTS (exp1_baseline)
+  Accuracy:     0.8812
+  F1 (macro):   0.7802
+  Exact Match:  0.8812
+  Pre-training:  75.00%
+  Post-training: 87.50%

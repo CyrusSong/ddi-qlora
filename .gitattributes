@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pdf binary
+# Matplotlib wraps SVG path coordinates across lines with significant separators.
+*.svg text -whitespace
